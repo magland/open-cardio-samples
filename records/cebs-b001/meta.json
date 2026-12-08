@@ -1,0 +1,95 @@
+{
+  "id": "cebs-b001",
+  "dataset": "cebsdb",
+  "fs": 500,
+  "n_samples": 136005,
+  "duration_s": 272.01,
+  "n_channels": 3,
+  "channels": [
+    {
+      "name": "ecg_i",
+      "kind": "ecg",
+      "description": "ECG lead I",
+      "units": "mV",
+      "scale": 0.0000472,
+      "source_signal": "I",
+      "source_units": "mV"
+    },
+    {
+      "name": "ecg_ii",
+      "kind": "ecg",
+      "description": "ECG lead II",
+      "units": "mV",
+      "scale": 0.0000207,
+      "source_signal": "II",
+      "source_units": "mV"
+    },
+    {
+      "name": "resp",
+      "kind": "resp",
+      "description": "Respiration, thoracic piezoresistive band (uncalibrated)",
+      "units": "a.u.",
+      "scale": 0.0000281,
+      "source_signal": "RESP",
+      "source_units": "mV"
+    }
+  ],
+  "subject": {
+    "subject": 1,
+    "condition": "basal (resting, before music)"
+  },
+  "beats": {
+    "count": 298,
+    "source": "reference annotations from b001.atr (annotation channel 0; per-channel counts {\"0\":298,\"1\":298})",
+    "alignment_check": {
+      "lead": "ecg_i",
+      "median_offset_ms": 0,
+      "pct_within_10ms": 100
+    }
+  },
+  "stats": {
+    "beats": 298,
+    "mean_hr_bpm": 65.9,
+    "mean_rr_ms": 910,
+    "sdnn_ms": 34
+  },
+  "binary": {
+    "file": "signals.i16",
+    "dtype": "int16",
+    "byte_order": "little",
+    "layout": "interleaved [n_samples][n_channels]",
+    "physical": "int16 * channels[i].scale"
+  },
+  "files": {
+    "meta": "meta.json",
+    "csv": "signals.csv",
+    "i16": "signals.i16",
+    "beats": "beats.csv",
+    "preview": "preview.json"
+  },
+  "source": {
+    "database": "Combined measurement of ECG, Breathing and Seismocardiograms (CEBSDB)",
+    "url": "https://physionet.org/content/cebsdb/1.0.0/",
+    "doi": "10.13026/C2KW23",
+    "record": "b001",
+    "record_url": "https://physionet.org/files/cebsdb/1.0.0/b001.hea",
+    "original_fs": 5000,
+    "original_samples": 1360050,
+    "segment_start_s": 0,
+    "segment_end_s": 272.01,
+    "processing": "Segment [0.0, 272.0] s; zero-phase 801-tap Blackman-windowed-sinc low-pass at 180 Hz, decimated 5000→500 Hz; requantized to int16. No other filtering.",
+    "header_comments": [
+      "Baseline for subject 1"
+    ]
+  },
+  "license": {
+    "name": "Open Data Commons Attribution License v1.0",
+    "id": "ODC-By-1.0",
+    "url": "https://opendatacommons.org/licenses/by/1-0/"
+  },
+  "citations": [
+    "García-González, M. A., Argelagós-Palau, A., Fernández-Chimeno, M., & Ramos-Castro, J. (2013). A comparison of heartbeat detectors for the seismocardiogram. Computing in Cardiology 2013, 40, 461–464.",
+    "García-González, M. A., Argelagós, A., Fernández-Chimeno, M., & Ramos-Castro, J. (2014). Combined measurement of ECG, Breathing and Seismocardiograms (version 1.0.0). PhysioNet. https://doi.org/10.13026/C2KW23",
+    "Goldberger, A., Amaral, L., Glass, L., Hausdorff, J., Ivanov, P. C., Mark, R., Mietus, J. E., Moody, G. B., Peng, C. K., & Stanley, H. E. (2000). PhysioBank, PhysioToolkit, and PhysioNet: Components of a new research resource for complex physiologic signals. Circulation, 101(23), e215–e220. https://doi.org/10.1161/01.CIR.101.23.e215"
+  ]
+}

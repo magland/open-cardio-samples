@@ -1,0 +1,181 @@
+{
+  "id": "ptb-s0306lre",
+  "dataset": "ptbdb",
+  "fs": 1000,
+  "n_samples": 115200,
+  "duration_s": 115.2,
+  "n_channels": 12,
+  "channels": [
+    {
+      "name": "ecg_i",
+      "kind": "ecg",
+      "description": "ECG lead I",
+      "units": "mV",
+      "scale": 0.0005,
+      "source_signal": "i",
+      "source_units": "mV"
+    },
+    {
+      "name": "ecg_ii",
+      "kind": "ecg",
+      "description": "ECG lead II",
+      "units": "mV",
+      "scale": 0.0005,
+      "source_signal": "ii",
+      "source_units": "mV"
+    },
+    {
+      "name": "ecg_iii",
+      "kind": "ecg",
+      "description": "ECG lead III",
+      "units": "mV",
+      "scale": 0.0005,
+      "source_signal": "iii",
+      "source_units": "mV"
+    },
+    {
+      "name": "ecg_avr",
+      "kind": "ecg",
+      "description": "ECG lead aVR",
+      "units": "mV",
+      "scale": 0.0005,
+      "source_signal": "avr",
+      "source_units": "mV"
+    },
+    {
+      "name": "ecg_avl",
+      "kind": "ecg",
+      "description": "ECG lead aVL",
+      "units": "mV",
+      "scale": 0.0005,
+      "source_signal": "avl",
+      "source_units": "mV"
+    },
+    {
+      "name": "ecg_avf",
+      "kind": "ecg",
+      "description": "ECG lead aVF",
+      "units": "mV",
+      "scale": 0.0005,
+      "source_signal": "avf",
+      "source_units": "mV"
+    },
+    {
+      "name": "ecg_v1",
+      "kind": "ecg",
+      "description": "ECG lead V1",
+      "units": "mV",
+      "scale": 0.0005,
+      "source_signal": "v1",
+      "source_units": "mV"
+    },
+    {
+      "name": "ecg_v2",
+      "kind": "ecg",
+      "description": "ECG lead V2",
+      "units": "mV",
+      "scale": 0.0005,
+      "source_signal": "v2",
+      "source_units": "mV"
+    },
+    {
+      "name": "ecg_v3",
+      "kind": "ecg",
+      "description": "ECG lead V3",
+      "units": "mV",
+      "scale": 0.0005,
+      "source_signal": "v3",
+      "source_units": "mV"
+    },
+    {
+      "name": "ecg_v4",
+      "kind": "ecg",
+      "description": "ECG lead V4",
+      "units": "mV",
+      "scale": 0.0005,
+      "source_signal": "v4",
+      "source_units": "mV"
+    },
+    {
+      "name": "ecg_v5",
+      "kind": "ecg",
+      "description": "ECG lead V5",
+      "units": "mV",
+      "scale": 0.0005,
+      "source_signal": "v5",
+      "source_units": "mV"
+    },
+    {
+      "name": "ecg_v6",
+      "kind": "ecg",
+      "description": "ECG lead V6",
+      "units": "mV",
+      "scale": 0.0005,
+      "source_signal": "v6",
+      "source_units": "mV"
+    }
+  ],
+  "subject": {
+    "age": 58,
+    "sex": "M",
+    "diagnosis": "Healthy control"
+  },
+  "beats": {
+    "count": 119,
+    "source": "automatic R-peak detection on lead II (Pan–Tompkins-style, scripts/build.mjs); not reviewed by a cardiologist",
+    "alignment_check": {
+      "lead": "ecg_i",
+      "median_offset_ms": -7,
+      "pct_within_10ms": 100
+    }
+  },
+  "stats": {
+    "beats": 119,
+    "mean_hr_bpm": 61.9,
+    "mean_rr_ms": 969,
+    "sdnn_ms": 64
+  },
+  "binary": {
+    "file": "signals.i16",
+    "dtype": "int16",
+    "byte_order": "little",
+    "layout": "interleaved [n_samples][n_channels]",
+    "physical": "int16 * channels[i].scale"
+  },
+  "files": {
+    "meta": "meta.json",
+    "csv": "signals.csv",
+    "i16": "signals.i16",
+    "beats": "beats.csv",
+    "preview": "preview.json"
+  },
+  "source": {
+    "database": "PTB Diagnostic ECG Database",
+    "url": "https://physionet.org/content/ptbdb/1.0.0/",
+    "doi": "10.13026/C28C71",
+    "record": "patient104/s0306lre",
+    "record_url": "https://physionet.org/files/ptbdb/1.0.0/patient104/s0306lre.hea",
+    "original_fs": 1000,
+    "original_samples": 115200,
+    "segment_start_s": 0,
+    "segment_end_s": 115.2,
+    "processing": "Segment [0.0, 115.2] s; samples are the original ADC values minus baseline (lossless). No filtering.",
+    "header_comments": [
+      "age: 58",
+      "sex: male",
+      "ECG date: 13/07/1992",
+      "Diagnose:",
+      "Reason for admission: Healthy control",
+      "Acute infarction (localization): no"
+    ]
+  },
+  "license": {
+    "name": "Open Data Commons Attribution License v1.0",
+    "id": "ODC-By-1.0",
+    "url": "https://opendatacommons.org/licenses/by/1-0/"
+  },
+  "citations": [
+    "Bousseljot, R., Kreiseler, D., & Schnabel, A. (1995). Nutzung der EKG-Signaldatenbank CARDIODAT der PTB über das Internet. Biomedizinische Technik, 40(S1), 317.",
+    "Goldberger, A., Amaral, L., Glass, L., Hausdorff, J., Ivanov, P. C., Mark, R., Mietus, J. E., Moody, G. B., Peng, C. K., & Stanley, H. E. (2000). PhysioBank, PhysioToolkit, and PhysioNet: Components of a new research resource for complex physiologic signals. Circulation, 101(23), e215–e220. https://doi.org/10.1161/01.CIR.101.23.e215"
+  ]
+}

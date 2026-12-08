@@ -1,0 +1,325 @@
+{
+  "name": "open-cardio-samples",
+  "version": "1.0.0",
+  "generated": "2026-12-08",
+  "base_url": "https://magland.github.io/open-cardio-samples/",
+  "description": "Small, ready-to-load samples of open ECG and breathing recordings from healthy adults, converted from PhysioNet databases.",
+  "formats": {
+    "meta.json": "Record metadata: sampling rate, channels with units and int16 scale factors, provenance, license, citations.",
+    "signals.csv": "Header row then one row per sample: time_s followed by one column per channel in physical units.",
+    "signals.i16": "Raw little-endian int16, interleaved by sample (frame = one value per channel, in channel order). physical = int16 * channel.scale.",
+    "beats.csv": "Beat annotations: sample (0-based, at the record sampling rate), time_s, symbol (WFDB/MIT code; N = normal), source."
+  },
+  "datasets": {
+    "cebsdb": {
+      "id": "cebsdb",
+      "title": "Combined measurement of ECG, Breathing and Seismocardiograms (CEBSDB)",
+      "version": "1.0.0",
+      "url": "https://physionet.org/content/cebsdb/1.0.0/",
+      "doi": "10.13026/C2KW23",
+      "license": {
+        "name": "Open Data Commons Attribution License v1.0",
+        "id": "ODC-By-1.0",
+        "url": "https://opendatacommons.org/licenses/by/1-0/"
+      },
+      "citations": [
+        "García-González, M. A., Argelagós-Palau, A., Fernández-Chimeno, M., & Ramos-Castro, J. (2013). A comparison of heartbeat detectors for the seismocardiogram. Computing in Cardiology 2013, 40, 461–464.",
+        "García-González, M. A., Argelagós, A., Fernández-Chimeno, M., & Ramos-Castro, J. (2014). Combined measurement of ECG, Breathing and Seismocardiograms (version 1.0.0). PhysioNet. https://doi.org/10.13026/C2KW23",
+        "Goldberger, A., Amaral, L., Glass, L., Hausdorff, J., Ivanov, P. C., Mark, R., Mietus, J. E., Moody, G. B., Peng, C. K., & Stanley, H. E. (2000). PhysioBank, PhysioToolkit, and PhysioNet: Components of a new research resource for complex physiologic signals. Circulation, 101(23), e215–e220. https://doi.org/10.1161/01.CIR.101.23.e215"
+      ],
+      "description": "Healthy volunteers lying awake and still on a bed. Simultaneous ECG (leads I and II), respiration from a thoracic piezoresistive band, and a seismocardiogram, all at 5 kHz. \"b\" records are the basal (resting) state."
+    },
+    "fantasia": {
+      "id": "fantasia",
+      "title": "Fantasia Database",
+      "version": "1.0.0",
+      "url": "https://physionet.org/content/fantasia/1.0.0/",
+      "doi": "10.13026/C2RG61",
+      "license": {
+        "name": "Open Data Commons Attribution License v1.0",
+        "id": "ODC-By-1.0",
+        "url": "https://opendatacommons.org/licenses/by/1-0/"
+      },
+      "citations": [
+        "Iyengar, N., Peng, C.-K., Morin, R., Goldberger, A. L., & Lipsitz, L. A. (1996). Age-related alterations in the fractal scaling of cardiac interbeat interval dynamics. American Journal of Physiology, 271(4), R1078–R1084.",
+        "Goldberger, A., Amaral, L., Glass, L., Hausdorff, J., Ivanov, P. C., Mark, R., Mietus, J. E., Moody, G. B., Peng, C. K., & Stanley, H. E. (2000). PhysioBank, PhysioToolkit, and PhysioNet: Components of a new research resource for complex physiologic signals. Circulation, 101(23), e215–e220. https://doi.org/10.1161/01.CIR.101.23.e215"
+      ],
+      "description": "Rigorously screened healthy young (21–34 y) and elderly (68–85 y) adults resting supine for 120 minutes while watching the movie Fantasia. ECG and respiration at 250 Hz, with beat annotations."
+    },
+    "ptbdb": {
+      "id": "ptbdb",
+      "title": "PTB Diagnostic ECG Database",
+      "version": "1.0.0",
+      "url": "https://physionet.org/content/ptbdb/1.0.0/",
+      "doi": "10.13026/C28C71",
+      "license": {
+        "name": "Open Data Commons Attribution License v1.0",
+        "id": "ODC-By-1.0",
+        "url": "https://opendatacommons.org/licenses/by/1-0/"
+      },
+      "citations": [
+        "Bousseljot, R., Kreiseler, D., & Schnabel, A. (1995). Nutzung der EKG-Signaldatenbank CARDIODAT der PTB über das Internet. Biomedizinische Technik, 40(S1), 317.",
+        "Goldberger, A., Amaral, L., Glass, L., Hausdorff, J., Ivanov, P. C., Mark, R., Mietus, J. E., Moody, G. B., Peng, C. K., & Stanley, H. E. (2000). PhysioBank, PhysioToolkit, and PhysioNet: Components of a new research resource for complex physiologic signals. Circulation, 101(23), e215–e220. https://doi.org/10.1161/01.CIR.101.23.e215"
+      ],
+      "description": "Conventional 12-lead ECGs (plus 3 Frank leads, not included here) at 1 kHz from the Physikalisch-Technische Bundesanstalt, Berlin. Includes 52 healthy controls."
+    }
+  },
+  "records": [
+    {
+      "id": "cebs-b001",
+      "dataset": "cebsdb",
+      "title": "Combined measurement of ECG, Breathing and Seismocardiograms · b001",
+      "kinds": [
+        "ecg",
+        "resp"
+      ],
+      "fs": 500,
+      "duration_s": 272.01,
+      "n_samples": 136005,
+      "channels": [
+        "ecg_i",
+        "ecg_ii",
+        "resp"
+      ],
+      "subject": {
+        "subject": 1,
+        "condition": "basal (resting, before music)"
+      },
+      "stats": {
+        "beats": 298,
+        "mean_hr_bpm": 65.9,
+        "mean_rr_ms": 910,
+        "sdnn_ms": 34
+      },
+      "meta_url": "https://magland.github.io/open-cardio-samples/records/cebs-b001/meta.json",
+      "files": {
+        "meta": "records/cebs-b001/meta.json",
+        "csv": "records/cebs-b001/signals.csv",
+        "i16": "records/cebs-b001/signals.i16",
+        "beats": "records/cebs-b001/beats.csv",
+        "preview": "records/cebs-b001/preview.json"
+      },
+      "bytes": {
+        "meta": 3178,
+        "csv": 4686375,
+        "i16": 816030,
+        "beats": 5028,
+        "preview": 12122
+      },
+      "sha256": {
+        "meta": "620bb23c9510bb125e580c0e7578212a3b197f41ef7b237b6c970d94acd80d00",
+        "csv": "6d5a9995886c97809d986fd5ae068c706de230c77e9423b73ca7ed16235cfb2a",
+        "i16": "47d2d7b0048110864338dc4bab72938c273f98a56df94839d2709e658fb79df6",
+        "beats": "417826f5113662c1247a67348f4a09a30267cc7bb0da6c7639a7585910387fda",
+        "preview": "28d0c6914b32ce5094f36f90a140716472dcc7c20534840bc784c3a8f1b10d6c"
+      }
+    },
+    {
+      "id": "cebs-b002",
+      "dataset": "cebsdb",
+      "title": "Combined measurement of ECG, Breathing and Seismocardiograms · b002",
+      "kinds": [
+        "ecg",
+        "resp"
+      ],
+      "fs": 500,
+      "duration_s": 300,
+      "n_samples": 150000,
+      "channels": [
+        "ecg_i",
+        "ecg_ii",
+        "resp"
+      ],
+      "subject": {
+        "subject": 2,
+        "condition": "basal (resting, before music)"
+      },
+      "stats": {
+        "beats": 308,
+        "mean_hr_bpm": 61.7,
+        "mean_rr_ms": 972,
+        "sdnn_ms": 54
+      },
+      "meta_url": "https://magland.github.io/open-cardio-samples/records/cebs-b002/meta.json",
+      "files": {
+        "meta": "records/cebs-b002/meta.json",
+        "csv": "records/cebs-b002/signals.csv",
+        "i16": "records/cebs-b002/signals.i16",
+        "beats": "records/cebs-b002/beats.csv",
+        "preview": "records/cebs-b002/preview.json"
+      },
+      "bytes": {
+        "meta": 3336,
+        "csv": 5361977,
+        "i16": 900000,
+        "beats": 5224,
+        "preview": 12363
+      },
+      "sha256": {
+        "meta": "24ada2626fe638e48562b324e31ddc0ef5f7c8b3a17e2160440d56c50657b1f0",
+        "csv": "ba5776e4c24351e8cf1c4cb71ab0216b6889faa7933b98f51548f7a995287195",
+        "i16": "d36d487511f68b8abc27ea9e154206473907c056b23ad6407c2af9266daa1c49",
+        "beats": "4496adcdfa0e83725c558577122a960d1d06d178d56345f723ba57f411284b7d",
+        "preview": "f7c7bb6437a779e817824ce8f44d19816ae834e6f38f11d4709790a8ec7f5ed4"
+      }
+    },
+    {
+      "id": "fantasia-f1y01",
+      "dataset": "fantasia",
+      "title": "Fantasia Database · f1y01",
+      "kinds": [
+        "ecg",
+        "resp"
+      ],
+      "fs": 250,
+      "duration_s": 600,
+      "n_samples": 150000,
+      "channels": [
+        "ecg",
+        "resp"
+      ],
+      "subject": {
+        "age": 23,
+        "sex": "F",
+        "condition": "supine rest, watching Fantasia",
+        "group": "young (21–34 y)"
+      },
+      "stats": {
+        "beats": 776,
+        "mean_hr_bpm": 77.6,
+        "mean_rr_ms": 773,
+        "sdnn_ms": 65
+      },
+      "meta_url": "https://magland.github.io/open-cardio-samples/records/fantasia-f1y01/meta.json",
+      "files": {
+        "meta": "records/fantasia-f1y01/meta.json",
+        "csv": "records/fantasia-f1y01/signals.csv",
+        "i16": "records/fantasia-f1y01/signals.i16",
+        "beats": "records/fantasia-f1y01/beats.csv",
+        "preview": "records/fantasia-f1y01/preview.json"
+      },
+      "bytes": {
+        "meta": 2629,
+        "csv": 3425854,
+        "i16": 600000,
+        "beats": 13276,
+        "preview": 10109
+      },
+      "sha256": {
+        "meta": "b34b7e695d61f4c139868723389ba835757c4a1a6a1884004af1f20f79d26408",
+        "csv": "f42cc88b9edf3d81ef313abb0330c279b5e5fae54ee6428f4ed195e7938b6e70",
+        "i16": "34bf7a00d5fdc016a5ff79c4aade6d0a1ddcf88e00b5b1020a58409ba88b4bf1",
+        "beats": "587e98219c529bee7c2ee8bbcdcc1e7501f5bb615125d6a86eba4efe0c1616a2",
+        "preview": "a3c64503654713ab9ddfa99c9c1ef09e90a7811f086ecd8338707c903d27a7b0"
+      }
+    },
+    {
+      "id": "fantasia-f1o01",
+      "dataset": "fantasia",
+      "title": "Fantasia Database · f1o01",
+      "kinds": [
+        "ecg",
+        "resp"
+      ],
+      "fs": 250,
+      "duration_s": 600,
+      "n_samples": 150000,
+      "channels": [
+        "ecg",
+        "resp"
+      ],
+      "subject": {
+        "age": 77,
+        "sex": "F",
+        "condition": "supine rest, watching Fantasia",
+        "group": "elderly (68–85 y)"
+      },
+      "stats": {
+        "beats": 608,
+        "mean_hr_bpm": 60.9,
+        "mean_rr_ms": 986,
+        "sdnn_ms": 27
+      },
+      "meta_url": "https://magland.github.io/open-cardio-samples/records/fantasia-f1o01/meta.json",
+      "files": {
+        "meta": "records/fantasia-f1o01/meta.json",
+        "csv": "records/fantasia-f1o01/signals.csv",
+        "i16": "records/fantasia-f1o01/signals.i16",
+        "beats": "records/fantasia-f1o01/beats.csv",
+        "preview": "records/fantasia-f1o01/preview.json"
+      },
+      "bytes": {
+        "meta": 2631,
+        "csv": 3423007,
+        "i16": 600000,
+        "beats": 10404,
+        "preview": 10074
+      },
+      "sha256": {
+        "meta": "bdb153dad41063023fd365ec0157fa7017a87991221f4d42bf5999a51150fb11",
+        "csv": "5129f62744d924563ed4f281564865b8cda248123c260b42908a69562b49a19a",
+        "i16": "64d7e2dbd21ef0da8bf616203036de67fde0c1eced7bdfaeedb0f320c4e0d98f",
+        "beats": "f416f59df3128b05a9197fd2abb620d67f4f6fed2a90a98d9013fff6d82ba405",
+        "preview": "ac15e50677eb6edda4aae1d4b5ef87d3604c3dcd63a179fba1b94763bdb8c9fd"
+      }
+    },
+    {
+      "id": "ptb-s0306lre",
+      "dataset": "ptbdb",
+      "title": "PTB Diagnostic ECG Database · patient104/s0306lre",
+      "kinds": [
+        "ecg"
+      ],
+      "fs": 1000,
+      "duration_s": 115.2,
+      "n_samples": 115200,
+      "channels": [
+        "ecg_i",
+        "ecg_ii",
+        "ecg_iii",
+        "ecg_avr",
+        "ecg_avl",
+        "ecg_avf",
+        "ecg_v1",
+        "ecg_v2",
+        "ecg_v3",
+        "ecg_v4",
+        "ecg_v5",
+        "ecg_v6"
+      ],
+      "subject": {
+        "age": 58,
+        "sex": "M",
+        "diagnosis": "Healthy control"
+      },
+      "stats": {
+        "beats": 119,
+        "mean_hr_bpm": 61.9,
+        "mean_rr_ms": 969,
+        "sdnn_ms": 64
+      },
+      "meta_url": "https://magland.github.io/open-cardio-samples/records/ptb-s0306lre/meta.json",
+      "files": {
+        "meta": "records/ptb-s0306lre/meta.json",
+        "csv": "records/ptb-s0306lre/signals.csv",
+        "i16": "records/ptb-s0306lre/signals.i16",
+        "beats": "records/ptb-s0306lre/beats.csv",
+        "preview": "records/ptb-s0306lre/preview.json"
+      },
+      "bytes": {
+        "meta": 4705,
+        "csv": 11212353,
+        "i16": 2764800,
+        "beats": 1938,
+        "preview": 8064
+      },
+      "sha256": {
+        "meta": "a5e974819773d9cfef261f9a912be7c9a69528ad9cf7022790098e81b4986509",
+        "csv": "0c48be403405a8455f2f75516cf0801e7842eafbbd89b5a981c358b7a881d2db",
+        "i16": "8032908ec3aa8e081ecc42e972e4b2d6de3a40a260c954f8aa78a23bf66e0151",
+        "beats": "1563c8b61f8d3039a2e05705700909b1c7d8cc343fee60fb2591b09954999616",
+        "preview": "a5fb0d80d038ac29cce9c83f0287c2054c00bb56d768fe46e29b6f151e8413a2"
+      }
+    }
+  ]
+}

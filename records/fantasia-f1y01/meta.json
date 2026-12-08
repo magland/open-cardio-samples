@@ -1,0 +1,87 @@
+{
+  "id": "fantasia-f1y01",
+  "dataset": "fantasia",
+  "fs": 250,
+  "n_samples": 150000,
+  "duration_s": 600,
+  "n_channels": 2,
+  "channels": [
+    {
+      "name": "ecg",
+      "kind": "ecg",
+      "description": "ECG (single lead)",
+      "units": "mV",
+      "scale": 0.0005,
+      "source_signal": "ECG",
+      "source_units": "mV"
+    },
+    {
+      "name": "resp",
+      "kind": "resp",
+      "description": "Respiration (uncalibrated)",
+      "units": "a.u.",
+      "scale": 0.0005,
+      "source_signal": "RESP",
+      "source_units": "mV"
+    }
+  ],
+  "subject": {
+    "age": 23,
+    "sex": "F",
+    "condition": "supine rest, watching Fantasia",
+    "group": "young (21–34 y)"
+  },
+  "beats": {
+    "count": 776,
+    "source": "reference annotations from f1y01.ecg",
+    "alignment_check": {
+      "lead": "ecg",
+      "median_offset_ms": -4,
+      "pct_within_10ms": 100
+    }
+  },
+  "stats": {
+    "beats": 776,
+    "mean_hr_bpm": 77.6,
+    "mean_rr_ms": 773,
+    "sdnn_ms": 65
+  },
+  "binary": {
+    "file": "signals.i16",
+    "dtype": "int16",
+    "byte_order": "little",
+    "layout": "interleaved [n_samples][n_channels]",
+    "physical": "int16 * channels[i].scale"
+  },
+  "files": {
+    "meta": "meta.json",
+    "csv": "signals.csv",
+    "i16": "signals.i16",
+    "beats": "beats.csv",
+    "preview": "preview.json"
+  },
+  "source": {
+    "database": "Fantasia Database",
+    "url": "https://physionet.org/content/fantasia/1.0.0/",
+    "doi": "10.13026/C2RG61",
+    "record": "f1y01",
+    "record_url": "https://physionet.org/files/fantasia/1.0.0/f1y01.hea",
+    "original_fs": 250,
+    "original_samples": 1806271,
+    "segment_start_s": 300,
+    "segment_end_s": 900,
+    "processing": "Segment [300.0, 900.0] s; samples are the original ADC values minus baseline (lossless). No filtering.",
+    "header_comments": [
+      "Age: 23 Sex: F"
+    ]
+  },
+  "license": {
+    "name": "Open Data Commons Attribution License v1.0",
+    "id": "ODC-By-1.0",
+    "url": "https://opendatacommons.org/licenses/by/1-0/"
+  },
+  "citations": [
+    "Iyengar, N., Peng, C.-K., Morin, R., Goldberger, A. L., & Lipsitz, L. A. (1996). Age-related alterations in the fractal scaling of cardiac interbeat interval dynamics. American Journal of Physiology, 271(4), R1078–R1084.",
+    "Goldberger, A., Amaral, L., Glass, L., Hausdorff, J., Ivanov, P. C., Mark, R., Mietus, J. E., Moody, G. B., Peng, C. K., & Stanley, H. E. (2000). PhysioBank, PhysioToolkit, and PhysioNet: Components of a new research resource for complex physiologic signals. Circulation, 101(23), e215–e220. https://doi.org/10.1161/01.CIR.101.23.e215"
+  ]
+}
